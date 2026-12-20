@@ -2,7 +2,7 @@
 %global _hardened_build 1
 
 Name:           picturesque
-Version:        0.2.0
+Version:        0.2.1
 Release:        1%{?dist}
 Summary:        Cull photos: series, best shots and local AI
 License:        GPL-3.0-or-later
@@ -115,6 +115,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/Picturesque.desktop
 %{_datadir}/icons/hicolor/256x256@2/apps/picturesque-desktop.png
 
 %changelog
+* Tue Dec 15 2026 Benedikt Nimmervoll <beneedict@users.noreply.github.com> - 0.2.1-1
+- Update to Picturesque 0.2.1.
+
 * Thu Nov 19 2026 Benedikt Nimmervoll <beneedict@users.noreply.github.com> - 0.2.0-1
 - Initial package for Picturesque 0.2.0.
 - Built from source with the bundled ONNX Runtime and critic helper.
