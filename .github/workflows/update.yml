@@ -27,7 +27,7 @@ jobs:
       - name: Update spec
         run: python3 scripts/update-version.py "${{ steps.latest.outputs.version }}"
 
-      - name: Create pull request
+      - name: Create and merge pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -49,7 +49,14 @@ jobs:
           else
             gh pr create \
               --title "Update to Picturesque ${version}" \
-              --body "Automated update to upstream release ${version}. Merging triggers a COPR rebuild." \
+              --body "Automated update to upstream release ${version}. Merged automatically to trigger a COPR rebuild." \
               --base main \
               --head "$branch"
           fi
+          state=$(gh pr view "$branch" --json state --jq .state)
+          if [ "$state" = "MERGED" ]; then
+            echo "Pull request for $branch is already merged."
+            exit 0
+          fi
+          gh pr merge "$branch" --squash --delete-branch
+          echo "Merged $branch; the push to main triggers the COPR rebuild."

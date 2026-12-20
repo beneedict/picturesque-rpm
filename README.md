@@ -56,5 +56,6 @@ in `build-<chroot>.log`.
 ## Neue Upstream-Versionen
 
 Die Version steht in `picturesque.spec`. Der wöchentliche GitHub-Workflow
-`.github/workflows/update.yml` prüft neue Upstream-Releases und öffnet einen
-Pull Request. Nach dem Merge löst der COPR-Webhook einen neuen Build aus.
+`.github/workflows/update.yml` prüft neue Upstream-Releases, öffnet einen
+Pull Request und mergt ihn automatisch. Der Push auf `main` löst den
+COPR-Webhook und damit einen neuen Build aus.
